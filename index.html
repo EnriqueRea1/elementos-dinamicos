@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartDocs — Animaciones Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+    <div class="scroll-progress-bar" id="scroll-progress"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- HERO -->
+    <header id="hero">
+        <nav class="top-nav">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="8" fill="#2563EB"/>
+                        <path d="M8 10h10M8 14h16M8 18h12M8 22h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="24" cy="22" r="5" fill="#60A5FA"/>
+                        <path d="M22 22l1.5 1.5L26 20" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="logo-text">SmartDocs</span>
+            </div>
+            <div class="nav-badge">Unidad II · Elementos Dinámicos</div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <span class="eyebrow-dot"></span>
+                Inteligencia Documental con IA
+            </div>
+            <h1 class="hero-title">
+                <span class="line">Documentos</span>
+                <span class="line blue">inteligentes.</span>
+            </h1>
+            <p class="hero-sub">
+                SmartDocs lee, extrae y organiza la información de tus documentos oficiales usando IA. 
+                Nunca pierdas una fecha de vencimiento importante.
+            </p>
+            <div class="hero-chips">
+                <span class="chip">🪪 INE</span>
+                <span class="chip">📘 Pasaporte</span>
+                <span class="chip">📄 Acta de Nacimiento</span>
+                <span class="chip">🔔 Alertas N8N</span>
+            </div>
+        </div>
+
+        <div class="hero-scroll-hint">
+            <div class="scroll-line"></div>
+            <span>explorar demos</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- NAV lateral -->
+        <nav class="side-nav">
+            <a href="#sec-toggle"   class="nav-dot" data-label="01 Extracción"></a>
+            <a href="#sec-mouse"    class="nav-dot" data-label="02 Documentos"></a>
+            <a href="#sec-carousel" class="nav-dot" data-label="03 Galería"></a>
+            <a href="#sec-scroll"   class="nav-dot" data-label="04 Alertas"></a>
+        </nav>
+
+        <!-- ======================== -->
+        <!-- 01 — TOGGLE / EXTRACCIÓN -->
+        <!-- ======================== -->
+        <section class="lab-section" id="sec-toggle">
+            <div class="section-inner">
+                <div class="section-meta">
+                    <span class="section-num">01</span>
+                    <span class="section-tag">Mostrar / Ocultar · classList</span>
+                </div>
+                <h2 class="section-title">Extracción<br>de Datos con IA</h2>
+                <p class="section-desc">
+                    SmartDocs analiza el documento y extrae los campos relevantes automáticamente. 
+                    Usa <code>classList.toggle()</code> para revelar la información con una transición suave — igual que hace la UI al recibir la respuesta de la IA.
+                </p>
+
+                <div class="demo-area">
+                    <!-- Vista de documento mockup -->
+                    <div class="doc-mockup">
+                        <div class="doc-card ine-card">
+                            <div class="doc-header">
+                                <div class="doc-logo-area">
+                                    <div class="ine-stripe red"></div>
+                                    <div class="ine-stripe green"></div>
+                                    <span class="doc-issuer">INSTITUTO NACIONAL ELECTORAL</span>
+                                </div>
+                                <span class="doc-type-badge">INE / IFE</span>
+                            </div>
+                            <div class="doc-photo-area">
+                                <div class="doc-photo-placeholder">
+                                    <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="16" r="7" fill="#CBD5E1"/><path d="M6 36c0-7.7 6.3-14 14-14s14 6.3 14 14" stroke="#CBD5E1" stroke-width="2"/></svg>
+                                </div>
+                                <div class="doc-scan-line" id="scan-line"></div>
+                            </div>
+                            <div class="doc-fields">
+                                <div class="doc-field blurred" id="field-nombre">
+                                    <span class="field-label">NOMBRE</span>
+                                    <span class="field-value">████████████</span>
+                                </div>
+                                <div class="doc-field blurred" id="field-curp">
+                                    <span class="field-label">CURP</span>
+                                    <span class="field-value">████████████████████</span>
+                                </div>
+                                <div class="doc-field blurred" id="field-vigencia">
+                                    <span class="field-label">VIGENCIA</span>
+                                    <span class="field-value">████ / ████</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extract-panel" id="caja-secreta">
+                            <div class="extract-inner">
+                                <div class="extract-header">
+                                    <div class="extract-status">
+                                        <span class="status-dot-green"></span>
+                                        <span>Extracción completada · IA</span>
+                                    </div>
+                                    <span class="extract-badge">classList.toggle()</span>
+                                </div>
+                                <div class="extract-fields">
+                                    <div class="ef-row">
+                                        <span class="ef-key">Nombre completo</span>
+                                        <span class="ef-val" id="tw-nombre"></span>
+                                    </div>
+                                    <div class="ef-row">
+                                        <span class="ef-key">CURP</span>
+                                        <span class="ef-val mono" id="tw-curp"></span>
+                                    </div>
+                                    <div class="ef-row">
+                                        <span class="ef-key">Vigencia</span>
+                                        <span class="ef-val" id="tw-vigencia"></span>
+                                    </div>
+                                    <div class="ef-row">
+                                        <span class="ef-key">Clave de elector</span>
+                                        <span class="ef-val mono" id="tw-clave"></span>
+                                    </div>
+                                </div>
+                                <div class="extract-code">
+                                    <code>transition: opacity 0.5s, max-height 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.55s;</code>
+                                </div>
+                                <div class="secret-props">
+                                    <div class="prop-pill">opacity</div>
+                                    <div class="prop-pill">max-height</div>
+                                    <div class="prop-pill">transform</div>
+                                    <div class="prop-pill">transition</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="toggle-actions">
+                        <button class="lab-btn" id="btn-toggle">
+                            <span class="btn-icon-wrap"><span class="btn-icon-inner">⚡</span></span>
+                            <span class="btn-text">Analizar documento con IA</span>
+                        </button>
+                        <div class="burst-container" id="burst-container"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== -->
+        <!-- 02 — MOUSE / DOCUMENTOS  -->
+        <!-- ======================== -->
+        <section class="lab-section alt" id="sec-mouse">
+            <div class="section-inner">
+                <div class="section-meta">
+                    <span class="section-num">02</span>
+                    <span class="section-tag">Eventos del Mouse · mouseenter / click / mousemove</span>
+                </div>
+                <h2 class="section-title">Tipos de<br>Documento</h2>
+                <p class="section-desc">
+                    SmartDocs soporta múltiples tipos de documento. Interactúa con cada tarjeta para ver los eventos <code>mouseenter</code>, <code>click</code> y <code>mousemove</code> en acción.
+                </p>
+
+                <div class="demo-area">
+                    <div class="mouse-grid">
+
+                        <!-- HOVER — INE -->
+                        <div class="mouse-card" id="card-hover">
+                            <div class="mc-glow"></div>
+                            <div class="mc-rings">
+                                <div class="ring r1"></div>
+                                <div class="ring r2"></div>
+                                <div class="ring r3"></div>
+                            </div>
+                            <div class="mc-inner">
+                                <div class="doc-icon">🪪</div>
+                                <span class="mc-text">INE / IFE</span>
+                                <span class="mc-sub">Credencial de elector</span>
+                                <span class="mc-hint">mouseenter / mouseleave</span>
+                                <div class="mc-fields-preview">
+                                    <span>Nombre</span><span>CURP</span><span>Vigencia</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CLICK — Pasaporte -->
+                        <div class="mouse-card" id="card-click">
+                            <div class="mc-glow"></div>
+                            <div class="mc-inner">
+                                <div class="doc-icon">📘</div>
+                                <span class="mc-text">Pasaporte</span>
+                                <span class="mc-sub">Documento de viaje</span>
+                                <span class="mc-hint">addEventListener click</span>
+                                <div class="click-counter" id="click-counter">Haz clic para procesar</div>
+                            </div>
+                        </div>
+
+                        <!-- MOVE — Acta -->
+                        <div class="mouse-card" id="card-move">
+                            <div class="mc-glow"></div>
+                            <canvas class="trail-canvas" id="trail-canvas"></canvas>
+                            <div class="mc-inner">
+                                <div class="doc-icon">📄</div>
+                                <span class="mc-text">Acta</span>
+                                <span class="mc-sub">Nacimiento / Matrimonio</span>
+                                <span class="mc-hint">mousemove · tilt 3D</span>
+                                <div class="coords-display" id="coords-display">x: — · y: —</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="mouse-log" id="mouse-log">
+                        <span class="log-cursor">›</span>
+                        <span id="log-text">interactúa con los documentos...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== -->
+        <!-- 03 — CARRUSEL / GALERÍA  -->
+        <!-- ======================== -->
+        <section class="lab-section" id="sec-carousel">
+            <div class="section-inner">
+                <div class="section-meta">
+                    <span class="section-num">03</span>
+                    <span class="section-tag">Carrusel · transform translateX()</span>
+                </div>
+                <h2 class="section-title">Documentos<br>soportados</h2>
+                <p class="section-desc">
+                    Galería de los documentos que SmartDocs puede leer y analizar. Implementada con <code>transform: translateX()</code> — sin librerías externas.
+                </p>
+
+                <div class="demo-area">
+                    <div class="carousel-wrap">
+                        <div class="slide-counter">
+                            <span id="slide-current" class="sc-big">01</span>
+                            <div class="slide-counter-bar">
+                                <div class="slide-counter-fill" id="slide-fill"></div>
+                            </div>
+                            <span class="sc-total">04</span>
+                        </div>
+
+                        <div class="carousel-container" id="carousel-container">
+                            <div class="autoplay-bar" id="autoplay-bar"></div>
+                            <div class="carousel-rail" id="riel">
+
+                                <!-- Slide 1: INE -->
+                                <div class="carousel-slide doc-slide">
+                                    <div class="slide-doc-preview ine-preview">
+                                        <div class="sdp-header">
+                                            <div class="ine-stripes">
+                                                <div class="s red"></div><div class="s green"></div>
+                                            </div>
+                                            <span>INSTITUTO NACIONAL ELECTORAL</span>
+                                        </div>
+                                        <div class="sdp-body">
+                                            <div class="sdp-photo"></div>
+                                            <div class="sdp-info">
+                                                <div class="sdp-field"><div class="sdp-bar w80"></div></div>
+                                                <div class="sdp-field"><div class="sdp-bar w60"></div></div>
+                                                <div class="sdp-field"><div class="sdp-bar w40"></div></div>
+                                            </div>
+                                        </div>
+                                        <div class="sdp-chip blue">🪪 INE / IFE</div>
+                                    </div>
+                                    <div class="slide-doc-info">
+                                        <h3>Credencial de Elector (INE)</h3>
+                                        <p>SmartDocs extrae nombre, CURP, clave de elector, domicilio, sección y vigencia de forma automática usando visión por IA.</p>
+                                        <div class="slide-fields">
+                                            <span class="sf-tag">Nombre</span>
+                                            <span class="sf-tag">CURP</span>
+                                            <span class="sf-tag">Vigencia</span>
+                                            <span class="sf-tag">Domicilio</span>
+                                            <span class="sf-tag">Sección</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Slide 2: Pasaporte -->
+                                <div class="carousel-slide doc-slide">
+                                    <div class="slide-doc-preview passport-preview">
+                                        <div class="sdp-header dark">
+                                            <span class="country-icon">🇲🇽</span>
+                                            <span>PASAPORTE · PASSPORT</span>
+                                        </div>
+                                        <div class="sdp-body">
+                                            <div class="sdp-photo round"></div>
+                                            <div class="sdp-info">
+                                                <div class="sdp-field"><div class="sdp-bar w90 gold"></div></div>
+                                                <div class="sdp-field"><div class="sdp-bar w70 gold"></div></div>
+                                                <div class="sdp-field"><div class="sdp-bar w50 gold"></div></div>
+                                            </div>
+                                        </div>
+                                        <div class="sdp-mrz">
+                                            <div class="mrz-line"></div>
+                                            <div class="mrz-line"></div>
+                                        </div>
+                                        <div class="sdp-chip dark">📘 Pasaporte</div>
+                                    </div>
+                                    <div class="slide-doc-info">
+                                        <h3>Pasaporte Mexicano</h3>
+                                        <p>Lectura de la zona MRZ (Machine Readable Zone) para extraer datos del titular, número de pasaporte y fechas de emisión y vencimiento.</p>
+                                        <div class="slide-fields">
+                                            <span class="sf-tag">Número</span>
+                                            <span class="sf-tag">MRZ</span>
+                                            <span class="sf-tag">Emisión</span>
+                                            <span class="sf-tag">Vencimiento</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Slide 3: Acta de Nacimiento -->
+                                <div class="carousel-slide doc-slide">
+                                    <div class="slide-doc-preview acta-preview">
+                                        <div class="sdp-header light">
+                                            <span>ACTA DE NACIMIENTO</span>
+                                        </div>
+                                        <div class="sdp-body column">
+                                            <div class="sdp-field full"><div class="sdp-bar w90"></div></div>
+                                            <div class="sdp-field full"><div class="sdp-bar w70"></div></div>
+                                            <div class="sdp-field full"><div class="sdp-bar w80"></div></div>
+                                            <div class="sdp-field full"><div class="sdp-bar w60"></div></div>
+                                        </div>
+                                        <div class="sdp-stamp"></div>
+                                        <div class="sdp-chip green">📄 Acta</div>
+                                    </div>
+                                    <div class="slide-doc-info">
+                                        <h3>Acta de Nacimiento</h3>
+                                        <p>SmartDocs identifica nombre, fecha y lugar de nacimiento, nombres de los padres, número de acta y entidad de registro.</p>
+                                        <div class="slide-fields">
+                                            <span class="sf-tag">Nombre</span>
+                                            <span class="sf-tag">Fecha nac.</span>
+                                            <span class="sf-tag">Padres</span>
+                                            <span class="sf-tag">No. Acta</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Slide 4: RFC / CURP -->
+                                <div class="carousel-slide doc-slide">
+                                    <div class="slide-doc-preview rfc-preview">
+                                        <div class="sdp-header sat">
+                                            <span class="sat-logo">SAT</span>
+                                            <span>Servicio de Administración Tributaria</span>
+                                        </div>
+                                        <div class="sdp-body column">
+                                            <div class="sdp-field full"><div class="sdp-bar w60 blue"></div></div>
+                                            <div class="sdp-field full"><div class="sdp-bar w80 blue"></div></div>
+                                            <div class="sdp-field full"><div class="sdp-bar w50 blue"></div></div>
+                                            <div class="sdp-qr"></div>
+                                        </div>
+                                        <div class="sdp-chip blue">🔷 RFC / CURP</div>
+                                    </div>
+                                    <div class="slide-doc-info">
+                                        <h3>RFC / Constancia CURP</h3>
+                                        <p>Extrae RFC, CURP, régimen fiscal, domicilio fiscal y datos de actividades económicas directamente desde el PDF oficial del SAT.</p>
+                                        <div class="slide-fields">
+                                            <span class="sf-tag">RFC</span>
+                                            <span class="sf-tag">CURP</span>
+                                            <span class="sf-tag">Régimen</span>
+                                            <span class="sf-tag">Domicilio fiscal</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="carousel-controls">
+                            <button class="car-btn" id="btn-prev">←</button>
+                            <div class="car-dots" id="car-dots">
+                                <div class="car-dot active"></div>
+                                <div class="car-dot"></div>
+                                <div class="car-dot"></div>
+                                <div class="car-dot"></div>
+                            </div>
+                            <button class="car-btn" id="btn-next">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== -->
+        <!-- 04 — SCROLL / ALERTAS    -->
+        <!-- ======================== -->
+        <section class="lab-section alt" id="sec-scroll">
+            <div class="section-inner">
+                <div class="section-meta">
+                    <span class="section-num">04</span>
+                    <span class="section-tag">Scroll · Intersection Observer</span>
+                </div>
+                <h2 class="section-title">Alertas de<br>Vencimiento</h2>
+                <p class="section-desc">
+                    SmartDocs usa <strong>N8N</strong> para enviar alertas automáticas cuando un documento está por vencer. La <strong>Intersection Observer API</strong> activa las notificaciones al entrar al viewport — igual que un sistema de alertas en tiempo real.
+                </p>
+
+                <div class="demo-area">
+
+                    <!-- Banner de detección -->
+                    <div class="detect-banner" id="detect-banner">
+                        <div class="detect-pulse-ring"></div>
+                        <div class="detect-left">
+                            <div class="detect-dot" id="detect-dot"></div>
+                            <div class="detect-text-group">
+                                <span class="detect-label" id="detect-label">SISTEMA EN ESPERA</span>
+                                <span class="detect-sublabel-left">N8N · Automatización de alertas</span>
+                            </div>
+                        </div>
+                        <div class="detect-right">
+                            <div class="detect-ratio-wrap">
+                                <div class="detect-bar-track">
+                                    <div class="detect-bar-fill" id="detect-bar"></div>
+                                </div>
+                                <span class="detect-pct" id="detect-pct">0%</span>
+                            </div>
+                            <span class="detect-sublabel">intersectionRatio</span>
+                        </div>
+                    </div>
+
+                    <!-- Alertas / notificaciones con stagger -->
+                    <div class="alerts-grid">
+
+                        <div class="alert-card from-left urgent" data-delay="0">
+                            <div class="sc-dir-label">← izquierda</div>
+                            <div class="alert-icon">⚠️</div>
+                            <div class="alert-content">
+                                <div class="alert-title">INE por vencer</div>
+                                <div class="alert-body">La credencial de <strong>Juan Pérez</strong> vence en <strong>15 días</strong>. Renovar antes del 02/Abr/2026.</div>
+                                <div class="alert-meta">
+                                    <span class="alert-tag red">Urgente</span>
+                                    <span class="alert-time">hace 2 min</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert-card from-right warning" data-delay="120">
+                            <div class="sc-dir-label">derecha →</div>
+                            <div class="alert-icon">🔔</div>
+                            <div class="alert-content">
+                                <div class="alert-title">Pasaporte — 60 días</div>
+                                <div class="alert-body">El pasaporte de <strong>María García</strong> vence en 60 días. Considera iniciar el trámite.</div>
+                                <div class="alert-meta">
+                                    <span class="alert-tag yellow">Aviso</span>
+                                    <span class="alert-time">hace 10 min</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert-card from-bottom ok" data-delay="240">
+                            <div class="sc-dir-label">↑ abajo</div>
+                            <div class="alert-icon">✅</div>
+                            <div class="alert-content">
+                                <div class="alert-title">Documento procesado</div>
+                                <div class="alert-body">Acta de nacimiento de <strong>Carlos López</strong> analizada exitosamente. 4 campos extraídos.</div>
+                                <div class="alert-meta">
+                                    <span class="alert-tag green">Completado</span>
+                                    <span class="alert-time">hace 1 hora</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert-card from-bottom n8n" data-delay="360">
+                            <div class="sc-dir-label">↑ abajo</div>
+                            <div class="alert-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#EF4444"/><text x="12" y="16" text-anchor="middle" fill="white" font-size="10" font-weight="bold">N8</text></svg>
+                            </div>
+                            <div class="alert-content">
+                                <div class="alert-title">Flujo N8N ejecutado</div>
+                                <div class="alert-body">Webhook disparado automáticamente. Correo y WhatsApp enviados a 3 destinatarios.</div>
+                                <div class="alert-meta">
+                                    <span class="alert-tag blue">Automatización</span>
+                                    <span class="alert-time">hace 3 horas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Diagrama del observer -->
+                    <div class="observer-diagram">
+                        <div class="od-viewport-box">
+                            <span class="od-box-label">VIEWPORT</span>
+                            <div class="od-element-box" id="od-element">
+                                <span>sección</span>
+                            </div>
+                        </div>
+                        <div class="od-data">
+                            <div class="od-row">
+                                <span class="od-key">isIntersecting</span>
+                                <span class="od-val" id="od-intersecting">false</span>
+                            </div>
+                            <div class="od-row">
+                                <span class="od-key">intersectionRatio</span>
+                                <span class="od-val" id="od-ratio">0.00</span>
+                            </div>
+                            <div class="od-row">
+                                <span class="od-key">threshold</span>
+                                <span class="od-val accent-val">0.15</span>
+                            </div>
+                            <div class="od-row">
+                                <span class="od-key">alertas disparadas</span>
+                                <span class="od-val" id="od-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo-group">
+                <div class="logo-icon small">
+                    <svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#2563EB"/><path d="M8 10h10M8 14h16M8 18h12M8 22h8" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="22" r="5" fill="#60A5FA"/><path d="M22 22l1.5 1.5L26 20" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <span class="footer-logo">SmartDocs</span>
+            </div>
+            <span class="footer-meta">Unidad II · Sitios Web Dinámicos · Animaciones &amp; Transiciones</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
